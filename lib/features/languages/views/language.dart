@@ -41,17 +41,19 @@ class LanguageView extends StatelessWidget {
             debugPrint('query result data: ${queryResult.data}');
             final language = Language.fromJson(queryResult.data!['language']);
             // final language = language[index];
-            return Card(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 12,
-                children: [
-                  Text('Name: ${language.name}'),
-                  Text('Native: ${language.native}'),
-                  Text('Rtl: ${language.rtl}'),
-                  Text('Code: ${language.code}'),
-                ],
+            return SizedBox(
+              width: double.infinity,
+              child: Card(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 12,
+                  children: [
+                    Text('Name: ${language.name}'),
+                    Text('Native: ${language.native}'),
+                    Text('Rtl: ${language.rtl}'),
+                    Text('Code: ${language.code}'),
+                  ],
+                ),
               ),
             );
           }),

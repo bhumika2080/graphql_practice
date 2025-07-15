@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
 
-import '../models/models.dart';
+import '../../models/models.dart';
 
 class LanguageView extends StatelessWidget {
   final String languageCode;

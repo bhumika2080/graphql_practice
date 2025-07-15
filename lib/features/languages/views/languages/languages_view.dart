@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:graphql_countries/features/languages/countries.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
 
+import 'language_view.dart';
+
 class Languages extends StatefulWidget {
   const Languages({super.key, required this.title});
 

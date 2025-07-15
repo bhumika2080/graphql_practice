@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:graphql_countries/features/languages/models/languages.dart';
+import 'package:graphql_countries/features/languages/countries.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
 
 class Languages extends StatefulWidget {
@@ -14,15 +14,7 @@ class Languages extends StatefulWidget {
 class _LanguagesState extends State<Languages> {
   final TextEditingController _countryCodeController = TextEditingController();
 
-  @override
-  void dispose() {
-    _countryCodeController.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    String languageQuery = '''
+  final String _languageQuery = '''
     query GetCountryLanguages(\$code: ID!) {
       country(code: \$code) {
         languages {
@@ -35,6 +27,14 @@ class _LanguagesState extends State<Languages> {
     }
     ''';
 
+  @override
+  void dispose() {
+    _countryCodeController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
@@ -42,7 +42,7 @@ class _LanguagesState extends State<Languages> {
       ),
       body: Query(
           options: QueryOptions(
-            document: gql(languageQuery),
+            document: gql(_languageQuery),
             variables: {'code': _countryCodeController.text.toUpperCase()},
             fetchPolicy: FetchPolicy.networkOnly,
           ),
@@ -83,7 +83,12 @@ class _LanguagesState extends State<Languages> {
                                 padding: EdgeInsets.symmetric(
                                     vertical: 2, horizontal: 0),
                                 child: InkWell(
-                                  onTap: () { },
+                                  onTap: () {
+                                    Navigator.of(context).push(
+                                        MaterialPageRoute(
+                                            builder: (context) => LanguageView(
+                                                languageCode: language.code)));
+                                  },
                                   child: Card(
                                     child: Column(
                                       crossAxisAlignment:

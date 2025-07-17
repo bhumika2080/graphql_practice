@@ -12,8 +12,8 @@ class EditUserView extends StatelessWidget {
     final TextEditingController emailController = TextEditingController();
 
     final String updateUserMutation = '''
-    mutation PutUserData(\$updateUserId: ID!, \$name: String) {
-      updateUser(id: \$updateUserId, name: \$name) {
+    mutation PutUserData(\$updateUserId: ID!, \$name: String, \$email: String) {
+      updateUser(id: \$updateUserId, name: \$name, email: \$email) {
         email
         id
         name
@@ -64,6 +64,7 @@ class EditUserView extends StatelessWidget {
                     runMutation({
                       'updateUserId': userId,
                       'name': nameController.text,
+                      'email': emailController.text,
                     });
                   },
                   child: Text('Update User'),

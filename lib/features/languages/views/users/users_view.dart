@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
 import 'package:provider/provider.dart';
 
+import 'create_user_view.dart';
 import 'edit_user_view.dart';
 
 class UsersView extends StatelessWidget {
@@ -25,6 +26,19 @@ class UsersView extends StatelessWidget {
       appBar: AppBar(
         title: Text('User Details'),
       ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (context) => GraphQLProvider(
+                      client: usersClient,
+                      child: CreateUserView(),
+                    ))),
+        shape: CircleBorder(),
+        mini: true,
+        child: Icon(Icons.add),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.miniCenterTop,
       body: QueryOnClient(
           client: usersClient.value,
           options: QueryOptions(document: gql(userListQuery)),

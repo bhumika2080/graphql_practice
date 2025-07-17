@@ -63,8 +63,10 @@ class UsersView extends StatelessWidget {
                               Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                      builder: (context) =>
-                                          EditUserView(userId: user['id'])));
+                                      builder: (context) => GraphQLProvider(
+                                          client: usersClient,
+                                          child: EditUserView(
+                                              userId: user['id']))));
                             },
                             icon: Icon(Icons.edit))
                       ],

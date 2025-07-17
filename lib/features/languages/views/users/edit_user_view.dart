@@ -12,7 +12,7 @@ class EditUserView extends StatelessWidget {
     final TextEditingController emailController = TextEditingController();
 
     final String updateUserMutation = '''
-    mutation Mutation(\$updateUserId: ID!, \$name: String) {
+    mutation PutUserData(\$updateUserId: ID!, \$name: String) {
       updateUser(id: \$updateUserId, name: \$name) {
         email
         id
@@ -33,12 +33,24 @@ class EditUserView extends StatelessWidget {
         ),
         builder:
             (RunMutation<Object?> runMutation, QueryResult<Object?>? result) {
+          if (result == null) return Text('Result is null');
+
+          if (result.hasException) {
+            final exception = result.exception.toString();
+            debugPrint('this is the mutation exception == $exception');
+            return Text(exception);
+          }
+
+          if (result.isLoading) {
+            return Center(child: const Text('Loading'));
+          }
+
           return Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               spacing: 20,
               children: [
-                Text('User Data: ${result?.data?.toString() ?? 'No data'}'),
+                Text('User Data: ${result.data?.toString() ?? 'No data'}'),
                 TextField(
                   controller: nameController,
                   decoration: InputDecoration(labelText: 'Name'),

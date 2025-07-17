@@ -5,6 +5,7 @@ import 'features/languages/views/views.dart';
 
 class MyApp extends StatelessWidget {
   final ValueNotifier<GraphQLClient> client;
+
   const MyApp({
     super.key,
     required this.client,
@@ -20,7 +21,7 @@ class MyApp extends StatelessWidget {
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
           useMaterial3: true,
         ),
-        home: const Languages(title: 'Flutter Demo Home Page'),
+        home: const LanguagesView(title: 'Flutter Demo Home Page'),
       ),
     );
   }

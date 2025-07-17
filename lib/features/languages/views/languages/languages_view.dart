@@ -2,18 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:graphql_countries/features/languages/countries.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
 
-import 'language_view.dart';
-
-class Languages extends StatefulWidget {
-  const Languages({super.key, required this.title});
+class LanguagesView extends StatefulWidget {
+  const LanguagesView({super.key, required this.title});
 
   final String title;
 
   @override
-  State<Languages> createState() => _LanguagesState();
+  State<LanguagesView> createState() => _LanguagesViewState();
 }
 
-class _LanguagesState extends State<Languages> {
+class _LanguagesViewState extends State<LanguagesView> {
   final TextEditingController _countryCodeController = TextEditingController();
 
   final String _languageQuery = '''
@@ -41,6 +39,12 @@ class _LanguagesState extends State<Languages> {
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text(widget.title),
+        actions: [
+          IconButton(
+              onPressed: () => Navigator.push(context,
+                  MaterialPageRoute(builder: (context) => UsersView())),
+              icon: Icon(Icons.person))
+        ],
       ),
       body: Query(
           options: QueryOptions(

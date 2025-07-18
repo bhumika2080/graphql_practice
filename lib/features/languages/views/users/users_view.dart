@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import 'create_user_view.dart';
 import 'edit_user_view.dart';
+import 'posts_view.dart';
 
 class UsersView extends StatelessWidget {
   const UsersView({super.key});
@@ -24,7 +25,7 @@ class UsersView extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('User Details'),
+        title: Text('Users\' List'),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => Navigator.push(
@@ -88,6 +89,15 @@ class UsersView extends StatelessWidget {
                   );
                 });
           }),
+      bottomNavigationBar: ElevatedButton(
+          onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => GraphQLProvider(
+                        client: usersClient,
+                        child: PostsView(),
+                      ))),
+          child: Text('See Posts')),
     );
   }
 }

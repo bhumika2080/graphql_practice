@@ -25,6 +25,17 @@ class CreateUserView extends StatelessWidget {
         options: MutationOptions(document: gql(createUserMutation)),
         builder:
             (RunMutation<Object?> runMutation, QueryResult<Object?>? result) {
+          if (result == null) return Text('Result is null');
+
+          if (result.hasException) {
+            final exception = result.exception.toString();
+            debugPrint('this is the mutation exception == $exception');
+            return Text(exception);
+          }
+
+          if (result.isLoading) {
+            return Center(child: const Text('Loading'));
+          }
           return Column(
             spacing: 20,
             children: [

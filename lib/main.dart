@@ -22,35 +22,22 @@ void main() async {
     usersLink,
   ]);
 
-  ValueNotifier<GraphQLClient> usersClient = ValueNotifier(
-      GraphQLClient(link: link, cache: GraphQLCache(store: HiveStore())));
-
   final WebSocketLink userSubscriptionLink = WebSocketLink(
     'ws://10.0.2.2:4000/graphql',
-    config: const SocketClientConfig(
-      autoReconnect: true,
-      inactivityTimeout: Duration(seconds: 30),
-    ),
+    config: const SocketClientConfig(autoReconnect: true),
+    subProtocol: GraphQLProtocol.graphqlTransportWs,
   );
 
   final Link webSocketLink = Link.split(
-      (request) => request.isSubscription, userSubscriptionLink, usersLink);
+      (request) => request.isSubscription, userSubscriptionLink, link);
 
-  ValueNotifier<GraphQLClient> usersSubscriptionClient = ValueNotifier(
-      GraphQLClient(
-          link: webSocketLink, cache: GraphQLCache(store: HiveStore())));
+  ValueNotifier<GraphQLClient> usersClient = ValueNotifier(GraphQLClient(
+      link: webSocketLink, cache: GraphQLCache(store: HiveStore())));
 
   Provider.debugCheckInvalidValueType = null;
 
-  runApp(MultiProvider(
-    providers: [
-      Provider<ValueNotifier<GraphQLClient>>.value(
-        value: usersClient,
-      ),
-      Provider<ValueNotifier<GraphQLClient>>.value(
-        value: usersSubscriptionClient,
-      ),
-    ],
+  runApp(Provider<ValueNotifier<GraphQLClient>>.value(
+    value: usersClient,
     child: MyApp(client: countriesClient),
   ));
 }

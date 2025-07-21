@@ -28,7 +28,7 @@ class _PostsViewState extends State<PostsView> {
     ''';
 
     final String postsSubscription = '''
-    subscription AddPost {
+    subscription StreamPostUpdates {
       postAdded {
         author {
           id
@@ -41,6 +41,19 @@ class _PostsViewState extends State<PostsView> {
     }
     ''';
 
+    final String createPostMutation = r'''
+    mutation PostNewPost($title: String!, $content: String!, $authorId: ID!) {
+      createPost(title: $title, content: $content, authorId: $authorId) {
+        content
+        id
+        title
+        author {
+          id
+        }
+      }
+    }
+    ''';
+
     return Scaffold(
       appBar: AppBar(title: Text('Posts')),
       floatingActionButton: FloatingActionButton(
@@ -48,14 +61,58 @@ class _PostsViewState extends State<PostsView> {
             showModalBottomSheet(
                 context: context,
                 enableDrag: true,
-                builder: (context) => BottomSheet(
-                    onClosing: () {},
-                    builder: (context) => Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text('Create Post'),
-                          ],
-                        )));
+                isScrollControlled: true,
+                builder: (context) {
+                  final TextEditingController titleController =
+                      TextEditingController();
+                  final TextEditingController contentController =
+                      TextEditingController();
+                  final TextEditingController authorIdController =
+                      TextEditingController();
+
+                  return Padding(
+                    padding: EdgeInsets.only(
+                        bottom: MediaQuery.of(context).viewInsets.bottom),
+                    child: Mutation(
+                      // client: usersClient.value,
+                      options: MutationOptions(
+                        document: gql(createPostMutation),
+                        onCompleted: (data) {
+                          Navigator.pop(context);
+                          debugPrint('created post: $data');
+                        },
+                        onError: (e) => debugPrint('error creating post: $e'),
+                      ),
+                      builder: (RunMutation<Object?> runMutation,
+                              QueryResult<Object?>? queryResult) =>
+                          Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text('Create Post'),
+                          TextField(
+                            controller: titleController,
+                            decoration: InputDecoration(labelText: 'Title'),
+                          ),
+                          TextField(
+                            controller: contentController,
+                            decoration: InputDecoration(labelText: 'Content'),
+                          ),
+                          TextField(
+                            controller: authorIdController,
+                            decoration: InputDecoration(labelText: 'Author Id'),
+                          ),
+                          ElevatedButton(
+                              onPressed: () => runMutation({
+                                    'title': titleController.text,
+                                    'content': contentController.text,
+                                    'authorId': authorIdController.text
+                                  }),
+                              child: Text('Post Post'))
+                        ],
+                      ),
+                    ),
+                  );
+                });
           },
           shape: CircleBorder(),
           child: Icon(Icons.add_circle_outline_rounded)),

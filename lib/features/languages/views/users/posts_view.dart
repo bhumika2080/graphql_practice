@@ -130,6 +130,7 @@ class _PostsViewState extends State<PostsView> {
           }
 
           if (queryResult.hasException) {
+            debugPrint('Error loading posts: ${queryResult.exception}');
             return Center(
                 child: Text('Error loading posts: ${queryResult.exception}'));
           }

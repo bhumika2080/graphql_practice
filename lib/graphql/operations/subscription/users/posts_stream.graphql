@@ -1,0 +1,11 @@
+subscription StreamPostUpdates {
+    postAdded {
+        author {
+            id
+            name
+        }
+        content
+        id
+        title
+    }
+}

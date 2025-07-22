@@ -1,0 +1,16 @@
+# build.yaml
+targets:
+  $default:
+    builders:
+      graphql_codegen:
+        options:
+          generatedFileHeader: "// ignore_for_file: type=lint\n"
+          clients:
+            - graphql_flutter
+          schema_mapping:
+            - schema: "lib/graphql/schema/country_schema.graphql"
+              queries_glob: "lib/graphql/operations/**/country/*.graphql"
+              output: "lib/graphql/generated/country_api.graphql.dart"
+            - schema: "lib/graphql/schema/users_schema.graphql"
+              queries_glob: "lib/graphql/operations/**/users/*.graphql"
+              output: "lib/graphql/generated/user_api.graphql.dart"

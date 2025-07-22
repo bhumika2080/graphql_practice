@@ -1,0 +1,7 @@
+mutation PutUserData($updateUserId: ID!, $name: String, $email: String) {
+    updateUser(id: $updateUserId, name: $name, email: $email) {
+        email
+        id
+        name
+    }
+}

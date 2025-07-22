@@ -1,0 +1,8 @@
+query GetLanguageDetails($code: String!) {
+    language(code: $code) {
+        code
+        name
+        native
+        rtl
+    }
+}

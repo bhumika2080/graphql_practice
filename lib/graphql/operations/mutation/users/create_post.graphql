@@ -1,0 +1,10 @@
+mutation PostNewPost($title: String!, $content: String!, $authorId: ID!) {
+    createPost(title: $title, content: $content, authorId: $authorId) {
+        content
+        id
+        title
+        author {
+            id
+        }
+    }
+}

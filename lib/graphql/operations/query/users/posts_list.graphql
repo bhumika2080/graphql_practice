@@ -1,0 +1,11 @@
+query GetPosts {
+    posts {
+        author {
+            id
+            name
+        }
+        content
+        id
+        title
+    }
+}

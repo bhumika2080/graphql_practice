@@ -1,0 +1,10 @@
+query GetCountryLanguages($code: String!) {
+    country(code: $code) {
+        languages {
+            code
+            rtl
+            native
+        }
+        emojiU
+    }
+}

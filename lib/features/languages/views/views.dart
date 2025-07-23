@@ -1,2 +1,2 @@
-export 'languages/languages.dart';
-export 'users/users.dart';
+export 'language_view.dart';
+export 'languages_view.dart';

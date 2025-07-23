@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:graphql_countries/graphql/operations/mutation/users/update_user.graphql.dart';
+import 'package:graphql_countries/graphql/users/operations/mutation/update_user.graphql.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
 
 class EditUserView extends StatelessWidget {

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:graphql_countries/graphql/operations/query/users/users_list.graphql.dart';
+import 'package:graphql_countries/graphql/users/operations/query/users_list.graphql.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
 import 'package:provider/provider.dart';
 

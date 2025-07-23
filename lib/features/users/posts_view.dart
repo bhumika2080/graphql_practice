@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:graphql_countries/graphql/operations/mutation/users/create_post.graphql.dart';
-import 'package:graphql_countries/graphql/operations/query/users/posts_list.graphql.dart';
-import 'package:graphql_countries/graphql/operations/subscription/users/posts_stream.graphql.dart';
+import 'package:graphql_countries/graphql/users/operations/mutation/create_post.graphql.dart';
+import 'package:graphql_countries/graphql/users/operations/query/posts_list.graphql.dart';
+import 'package:graphql_countries/graphql/users/operations/subscription/posts_stream.graphql.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
 import 'package:provider/provider.dart';
 

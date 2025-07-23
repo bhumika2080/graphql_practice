@@ -1,4 +1,4 @@
-query GetLanguageDetails($code: String!) {
+query GetLanguageDetails($code: ID!) {
     language(code: $code) {
         code
         name

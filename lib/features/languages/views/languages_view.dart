@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:graphql_countries/features/users/users.dart';
+import 'package:graphql_countries/graphql/country/operations/query/country_languages.graphql.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
 
-import '../models/models.dart';
 import 'language_view.dart';
 
 class LanguagesView extends StatefulWidget {
@@ -16,19 +16,6 @@ class LanguagesView extends StatefulWidget {
 
 class _LanguagesViewState extends State<LanguagesView> {
   final TextEditingController _countryCodeController = TextEditingController();
-
-  final String _languageQuery = '''
-    query GetCountryLanguages(\$code: ID!) {
-      country(code: \$code) {
-        languages {
-          code
-          rtl
-          native
-        }
-        emojiU
-      }
-    }
-    ''';
 
   @override
   void dispose() {
@@ -49,13 +36,13 @@ class _LanguagesViewState extends State<LanguagesView> {
               icon: Icon(Icons.person))
         ],
       ),
-      body: Query(
-          options: QueryOptions(
-            document: gql(_languageQuery),
-            variables: {'code': _countryCodeController.text.toUpperCase()},
+      body: Query$GetCountryLanguages$Widget(
+          options: Options$Query$GetCountryLanguages(
+            variables: Variables$Query$GetCountryLanguages(
+                code: _countryCodeController.text.toUpperCase()),
             fetchPolicy: FetchPolicy.networkOnly,
           ),
-          builder: (QueryResult result,
+          builder: (QueryResult<Query$GetCountryLanguages> result,
               {VoidCallback? refetch, FetchMore? fetchMore}) {
             if (result.hasException) {
               final exception = result.exception.toString();
@@ -66,10 +53,11 @@ class _LanguagesViewState extends State<LanguagesView> {
               return Center(child: const Text('Loading'));
             }
 
-            final languageModel = LanguagesModel.fromJson(result.data!);
-            List? languages = languageModel.country?.languages;
+            final parsedLanguages = result.parsedData;
+            List? languages = parsedLanguages?.country?.languages;
 
-            debugPrint('this is the printed lang: $languages');
+            debugPrint(
+                'this is the printed lang: ${languages?.map((lang) => lang.toJson()).toList()}');
 
             return Column(
               mainAxisSize: MainAxisSize.min,

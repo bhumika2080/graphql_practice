@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:graphql_countries/graphql/operations/query/users/create_user.graphql.dart';
+import 'package:graphql_countries/graphql/users/operations/query/create_user.graphql.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
 
 class CreateUserView extends StatelessWidget {

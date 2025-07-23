@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:graphql_countries/graphql/country/operations/query/language_details.graphql.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
-
-import '../models/models.dart';
 
 class LanguageView extends StatelessWidget {
   final String languageCode;
@@ -10,26 +9,15 @@ class LanguageView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String languageDetails = '''
-    query Query(\$code: ID!) {
-      language(code: \$code) {
-        code
-        name
-        native
-        rtl
-      }
-    }
-    ''';
     return Scaffold(
       appBar: AppBar(
         title: Text(languageCode),
       ),
-      body: Query(
-          options: QueryOptions(
-              document: gql(languageDetails),
-              variables: {'code': languageCode},
+      body: Query$GetLanguageDetails$Widget(
+          options: Options$Query$GetLanguageDetails(
+              variables: Variables$Query$GetLanguageDetails(code: languageCode),
               fetchPolicy: FetchPolicy.cacheAndNetwork),
-          builder: (QueryResult queryResult,
+          builder: (QueryResult<Query$GetLanguageDetails> queryResult,
               {VoidCallback? refetch, FetchMore? fetchMore}) {
             if (queryResult.hasException) {
               final exception = queryResult.exception.toString();
@@ -38,9 +26,8 @@ class LanguageView extends StatelessWidget {
             if (queryResult.isLoading) {
               return Center(child: CircularProgressIndicator());
             }
-            debugPrint('query result data: ${queryResult.data}');
-            final language = Language.fromJson(queryResult.data!['language']);
-            // final language = language[index];
+            debugPrint('query result data: ${queryResult.parsedData}');
+            final language = queryResult.parsedData!.language!;
             return SizedBox(
               width: double.infinity,
               child: Card(

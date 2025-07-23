@@ -16,7 +16,7 @@ type Continent {
 }
 
 type Country {
-    code: String
+    code: ID!
     name: String
     native: String
     phone: String
@@ -29,10 +29,10 @@ type Country {
 }
 
 type Language {
-    code: String
+    code: ID!
     name: String
     native: String
-    rtl: Int
+    rtl: Boolean
 }
 
 type State {

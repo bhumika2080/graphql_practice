@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:graphql_countries/graphql/operations/mutation/users/create_post.graphql.dart';
+import 'package:graphql_countries/graphql/operations/query/users/posts_list.graphql.dart';
+import 'package:graphql_countries/graphql/operations/subscription/users/posts_stream.graphql.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
 import 'package:provider/provider.dart';
 
@@ -10,51 +13,11 @@ class PostsView extends StatefulWidget {
 }
 
 class _PostsViewState extends State<PostsView> {
-  List<Map<String, dynamic>> posts = [];
+  List posts = [];
 
   @override
   Widget build(BuildContext context) {
     final usersClient = Provider.of<ValueNotifier<GraphQLClient>>(context);
-    final String postsQuery = '''
-    query GetPosts {
-      posts {
-        author {
-          id
-          name
-        }
-        content
-        id
-        title
-      }
-    }
-    ''';
-
-    final String postsSubscription = '''
-    subscription StreamPostUpdates {
-      postAdded {
-        author {
-          id
-          name
-        }
-        content
-        id
-        title
-      }
-    }
-    ''';
-
-    final String createPostMutation = r'''
-    mutation PostNewPost($title: String!, $content: String!, $authorId: ID!) {
-      createPost(title: $title, content: $content, authorId: $authorId) {
-        content
-        id
-        title
-        author {
-          id
-        }
-      }
-    }
-    ''';
 
     return Scaffold(
       appBar: AppBar(title: Text('Posts')),
@@ -75,42 +38,44 @@ class _PostsViewState extends State<PostsView> {
                   return Padding(
                     padding: EdgeInsets.only(
                         bottom: MediaQuery.of(context).viewInsets.bottom),
-                    child: MutationOnClient(
-                      client: usersClient.value,
-                      options: MutationOptions(
-                        document: gql(createPostMutation),
-                        onCompleted: (data) {
-                          Navigator.pop(context);
-                          debugPrint('created post: $data');
-                        },
-                        onError: (e) => debugPrint('error creating post: $e'),
-                      ),
-                      builder: (RunMutation<Object?> runMutation,
-                              QueryResult<Object?>? queryResult) =>
-                          Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text('Create Post'),
-                          TextField(
-                            controller: titleController,
-                            decoration: InputDecoration(labelText: 'Title'),
-                          ),
-                          TextField(
-                            controller: contentController,
-                            decoration: InputDecoration(labelText: 'Content'),
-                          ),
-                          TextField(
-                            controller: authorIdController,
-                            decoration: InputDecoration(labelText: 'Author Id'),
-                          ),
-                          ElevatedButton(
-                              onPressed: () => runMutation({
-                                    'title': titleController.text,
-                                    'content': contentController.text,
-                                    'authorId': authorIdController.text
-                                  }),
-                              child: Text('Post Post'))
-                        ],
+                    child: GraphQLProvider(
+                      client: usersClient,
+                      child: Mutation$PostNewPost$Widget(
+                        options: WidgetOptions$Mutation$PostNewPost(
+                          onCompleted: (data, parsedData) {
+                            Navigator.pop(context);
+                            debugPrint('created post: $data');
+                          },
+                          onError: (e) => debugPrint('error creating post: $e'),
+                        ),
+                        builder: (RunMutation$Mutation$PostNewPost runMutation,
+                                QueryResult<Object?>? queryResult) =>
+                            Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text('Create Post'),
+                            TextField(
+                              controller: titleController,
+                              decoration: InputDecoration(labelText: 'Title'),
+                            ),
+                            TextField(
+                              controller: contentController,
+                              decoration: InputDecoration(labelText: 'Content'),
+                            ),
+                            TextField(
+                              controller: authorIdController,
+                              decoration:
+                                  InputDecoration(labelText: 'Author Id'),
+                            ),
+                            ElevatedButton(
+                                onPressed: () => runMutation(
+                                    Variables$Mutation$PostNewPost(
+                                        title: titleController.text,
+                                        content: contentController.text,
+                                        authorId: authorIdController.text)),
+                                child: Text('Post Post'))
+                          ],
+                        ),
                       ),
                     ),
                   );
@@ -118,12 +83,11 @@ class _PostsViewState extends State<PostsView> {
           },
           shape: CircleBorder(),
           child: Icon(Icons.add_circle_outline_rounded)),
-      body: Query(
-        options: QueryOptions(
-          document: gql(postsQuery),
+      body: Query$GetPosts$Widget(
+        options: Options$Query$GetPosts(
           fetchPolicy: FetchPolicy.cacheAndNetwork,
         ),
-        builder: (QueryResult queryResult,
+        builder: (QueryResult<Query$GetPosts> queryResult,
             {VoidCallback? refetch, FetchMore? fetchMore}) {
           if (queryResult.isLoading && queryResult.data == null) {
             return Center(child: CircularProgressIndicator());
@@ -135,20 +99,17 @@ class _PostsViewState extends State<PostsView> {
                 child: Text('Error loading posts: ${queryResult.exception}'));
           }
 
-          if (queryResult.data != null && posts.isEmpty) {
-            final queryPosts =
-                queryResult.data!['posts'] as List<dynamic>? ?? [];
+          if (queryResult.parsedData != null && posts.isEmpty) {
+            final queryPosts = queryResult.parsedData!.posts;
             WidgetsBinding.instance.addPostFrameCallback((_) {
               setState(() {
-                posts = queryPosts.cast<Map<String, dynamic>>();
+                posts = queryPosts;
               });
             });
           }
 
-          return Subscription(
-            options: SubscriptionOptions(
-              document: gql(postsSubscription),
-            ),
+          return Subscription$StreamPostUpdates$Widget(
+            options: Options$Subscription$StreamPostUpdates(),
             builder: (subscriptionResult) {
               if (subscriptionResult.hasException) {
                 debugPrint(
@@ -159,12 +120,14 @@ class _PostsViewState extends State<PostsView> {
                 debugPrint('Subscription connecting...');
               }
 
-              if (subscriptionResult.data?['postAdded'] != null) {
-                final newPost = subscriptionResult.data!['postAdded'];
-                if (!posts.any((p) => p['id'] == newPost['id'])) {
+              final parsedPostUpdate = subscriptionResult.parsedData;
+
+              if (parsedPostUpdate?.postAdded != null) {
+                final newPost = parsedPostUpdate!.postAdded;
+                if (!posts.any((p) => p.id == newPost.id)) {
                   WidgetsBinding.instance.addPostFrameCallback((_) {
                     setState(() {
-                      posts.add(newPost);
+                      posts = [...posts, newPost];
                     });
                   });
                 }
@@ -179,10 +142,9 @@ class _PostsViewState extends State<PostsView> {
                         return Card(
                           margin: EdgeInsets.all(8),
                           child: ListTile(
-                            title: Text(post['title'] ?? 'No Title'),
-                            subtitle: Text(post['content'] ?? 'No content'),
-                            trailing:
-                                Text(post['author']?['name'] ?? 'Unknown'),
+                            title: Text(post.title),
+                            subtitle: Text(post.content),
+                            trailing: Text(post.author.name),
                           ),
                         );
                       },

@@ -36,8 +36,10 @@ void main() async {
 
   Provider.debugCheckInvalidValueType = null;
 
-  runApp(Provider<ValueNotifier<GraphQLClient>>.value(
-    value: usersClient,
-    child: MyApp(client: countriesClient),
-  ));
+  runApp(
+    Provider<ValueNotifier<GraphQLClient>>.value(
+      value: usersClient,
+      child: MyApp(client: countriesClient),
+    ),
+  );
 }

@@ -6,42 +6,28 @@ import 'package:graphql/client.dart' as graphql;
 import 'package:graphql_flutter/graphql_flutter.dart' as graphql_flutter;
 
 class Subscription$StreamPostUpdates {
-  Subscription$StreamPostUpdates({
-    required this.postAdded,
-    this.$__typename = 'Subscription',
-  });
+  Subscription$StreamPostUpdates({required this.postAdded});
 
   factory Subscription$StreamPostUpdates.fromJson(Map<String, dynamic> json) {
     final l$postAdded = json['postAdded'];
-    final l$$__typename = json['__typename'];
     return Subscription$StreamPostUpdates(
-      postAdded: Subscription$StreamPostUpdates$postAdded.fromJson(
-          (l$postAdded as Map<String, dynamic>)),
-      $__typename: (l$$__typename as String),
-    );
+        postAdded: Subscription$StreamPostUpdates$postAdded.fromJson(
+            (l$postAdded as Map<String, dynamic>)));
   }
 
   final Subscription$StreamPostUpdates$postAdded postAdded;
-
-  final String $__typename;
 
   Map<String, dynamic> toJson() {
     final _resultData = <String, dynamic>{};
     final l$postAdded = postAdded;
     _resultData['postAdded'] = l$postAdded.toJson();
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
     return _resultData;
   }
 
   @override
   int get hashCode {
     final l$postAdded = postAdded;
-    final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$postAdded,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$postAdded]);
   }
 
   @override
@@ -56,11 +42,6 @@ class Subscription$StreamPostUpdates {
     final l$postAdded = postAdded;
     final lOther$postAdded = other.postAdded;
     if (l$postAdded != lOther$postAdded) {
-      return false;
-    }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
       return false;
     }
     return true;
@@ -85,10 +66,7 @@ abstract class CopyWith$Subscription$StreamPostUpdates<TRes> {
   factory CopyWith$Subscription$StreamPostUpdates.stub(TRes res) =
       _CopyWithStubImpl$Subscription$StreamPostUpdates;
 
-  TRes call({
-    Subscription$StreamPostUpdates$postAdded? postAdded,
-    String? $__typename,
-  });
+  TRes call({Subscription$StreamPostUpdates$postAdded? postAdded});
   CopyWith$Subscription$StreamPostUpdates$postAdded<TRes> get postAdded;
 }
 
@@ -105,18 +83,11 @@ class _CopyWithImpl$Subscription$StreamPostUpdates<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({
-    Object? postAdded = _undefined,
-    Object? $__typename = _undefined,
-  }) =>
+  TRes call({Object? postAdded = _undefined}) =>
       _then(Subscription$StreamPostUpdates(
-        postAdded: postAdded == _undefined || postAdded == null
-            ? _instance.postAdded
-            : (postAdded as Subscription$StreamPostUpdates$postAdded),
-        $__typename: $__typename == _undefined || $__typename == null
-            ? _instance.$__typename
-            : ($__typename as String),
-      ));
+          postAdded: postAdded == _undefined || postAdded == null
+              ? _instance.postAdded
+              : (postAdded as Subscription$StreamPostUpdates$postAdded)));
 
   CopyWith$Subscription$StreamPostUpdates$postAdded<TRes> get postAdded {
     final local$postAdded = _instance.postAdded;
@@ -131,11 +102,7 @@ class _CopyWithStubImpl$Subscription$StreamPostUpdates<TRes>
 
   TRes _res;
 
-  call({
-    Subscription$StreamPostUpdates$postAdded? postAdded,
-    String? $__typename,
-  }) =>
-      _res;
+  call({Subscription$StreamPostUpdates$postAdded? postAdded}) => _res;
 
   CopyWith$Subscription$StreamPostUpdates$postAdded<TRes> get postAdded =>
       CopyWith$Subscription$StreamPostUpdates$postAdded.stub(_res);
@@ -212,14 +179,7 @@ const documentNodeSubscriptionStreamPostUpdates = DocumentNode(definitions: [
             selectionSet: null,
           ),
         ]),
-      ),
-      FieldNode(
-        name: NameNode(value: '__typename'),
-        alias: null,
-        arguments: [],
-        directives: [],
-        selectionSet: null,
-      ),
+      )
     ]),
   ),
 ]);

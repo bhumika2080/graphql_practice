@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:graphql_countries/graphql/operations/mutation/users/update_user.graphql.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
 
 class EditUserView extends StatelessWidget {
@@ -11,28 +12,18 @@ class EditUserView extends StatelessWidget {
     final TextEditingController nameController = TextEditingController();
     final TextEditingController emailController = TextEditingController();
 
-    final String updateUserMutation = '''
-    mutation PutUserData(\$updateUserId: ID!, \$name: String, \$email: String) {
-      updateUser(id: \$updateUserId, name: \$name, email: \$email) {
-        email
-        id
-        name
-      }
-    }
-    ''';
-
     return Scaffold(
       appBar: AppBar(
         title: Text('User Mutation'),
       ),
-      body: Mutation<Object?>(
-        options: MutationOptions<Object?>(
-          document: gql(updateUserMutation),
-          onCompleted: (data) => debugPrint('Success: $data'),
+      body: Mutation$PutUserData$Widget(
+        options: WidgetOptions$Mutation$PutUserData(
+          onCompleted: (dynamic data, Mutation$PutUserData? parsedData) =>
+              debugPrint('Success: $data'),
           onError: (error) => debugPrint('Error: $error'),
         ),
-        builder:
-            (RunMutation<Object?> runMutation, QueryResult<Object?>? result) {
+        builder: (RunMutation$Mutation$PutUserData runMutation,
+            QueryResult<Object?>? result) {
           if (result == null) return Text('Result is null');
 
           if (result.hasException) {
@@ -61,11 +52,11 @@ class EditUserView extends StatelessWidget {
                 ),
                 ElevatedButton(
                   onPressed: () {
-                    runMutation({
-                      'updateUserId': userId,
-                      'name': nameController.text,
-                      'email': emailController.text,
-                    });
+                    runMutation(Variables$Mutation$PutUserData(
+                      updateUserId: userId,
+                      name: nameController.text,
+                      email: emailController.text,
+                    ));
                   },
                   child: Text('Update User'),
                 ),

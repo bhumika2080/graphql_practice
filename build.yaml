@@ -7,10 +7,11 @@ targets:
           generatedFileHeader: "// ignore_for_file: type=lint\n"
           clients:
             - graphql_flutter
+          addTypenameExcludedPaths:
+            - subscription
+          #            - subscription.* : // this removes __typename from nested data as well, the above only removes __typename from root: needed this in posts_stream_subscription
           schema_mapping:
             - schema: "lib/graphql/schema/country_schema.graphql"
               queries_glob: "lib/graphql/operations/**/country/*.graphql"
-              output: "lib/graphql/generated/country_api.graphql.dart"
             - schema: "lib/graphql/schema/users_schema.graphql"
               queries_glob: "lib/graphql/operations/**/users/*.graphql"
-              output: "lib/graphql/generated/user_api.graphql.dart"

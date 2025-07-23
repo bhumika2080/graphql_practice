@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:graphql_countries/graphql/operations/query/users/create_user.graphql.dart';
 import 'package:graphql_flutter/graphql_flutter.dart';
 
 class CreateUserView extends StatelessWidget {
@@ -6,25 +7,15 @@ class CreateUserView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String createUserMutation = '''
-    mutation PostUser(\$name: String!, \$email: String!) {
-      createUser(name: \$name, email: \$email) {
-        email
-        id
-        name
-      }
-    }
-    ''';
-
     final TextEditingController nameController = TextEditingController();
     final TextEditingController emailController = TextEditingController();
 
     return Scaffold(
       appBar: AppBar(title: Text('Create New User')),
-      body: Mutation(
-        options: MutationOptions(document: gql(createUserMutation)),
-        builder:
-            (RunMutation<Object?> runMutation, QueryResult<Object?>? result) {
+      body: Mutation$PostUser$Widget(
+        options: WidgetOptions$Mutation$PostUser(),
+        builder: (RunMutation$Mutation$PostUser runMutation,
+            QueryResult<Object?>? result) {
           if (result == null) return Text('Result is null');
 
           if (result.hasException) {
@@ -49,10 +40,8 @@ class CreateUserView extends StatelessWidget {
               ),
               ElevatedButton(
                 onPressed: () {
-                  runMutation({
-                    'name': nameController.text,
-                    'email': emailController.text,
-                  });
+                  runMutation(Variables$Mutation$PostUser(
+                      name: nameController.text, email: emailController.text));
                 },
                 child: Text('Create New'),
               ),
